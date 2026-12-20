@@ -246,48 +246,32 @@ h1 {
   height: 100%;
   display: grid;
   place-items: center;
-  mask-image: linear-gradient(to right, transparent 6%, #000 29%, #000 84%, transparent);
-  isolation: isolate;
+  pointer-events: none;
 }
-.art::before {
-  content: "";
+#folder {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(#999a94 0.75px, transparent 1px) center/18px 18px;
-  opacity: 0.39;
-  mask-image: radial-gradient(ellipse, #000 25%, transparent 76%);
-}
-#board {
   width: 100%;
   height: 100%;
-  position: absolute;
-  fill: none;
+  fill: var(--ink);
   stroke: none;
-  overflow: visible;
-  mask-image: linear-gradient(transparent, #000 13%, #000 80%, transparent);
 }
-.signal {
-  stroke-dasharray: 7 103;
-  animation: run 5s linear infinite var(--delay);
+#folder .scan {
+  animation: read 8s cubic-bezier(0.5, 0, 0.5, 1) infinite;
 }
-@keyframes run {
-  0% {
-    stroke-dashoffset: 9;
-  }
-  65%,
+.art.paused .scan {
+  animation-play-state: paused;
+}
+@keyframes read {
+  0%,
+  18%,
+  82%,
   100% {
-    stroke-dashoffset: -101;
+    transform: translateX(98px);
   }
-}
-.lid,
-.die {
-  transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.2, 1);
-}
-.art:hover .lid {
-  transform: translateY(-16px);
-}
-.art:hover .die {
-  transform: translateY(-5px);
+  44%,
+  56% {
+    transform: translateX(-100px);
+  }
 }
 #preview {
   position: relative;
@@ -654,8 +638,22 @@ footer {
   padding: 32px 0;
   font-size: 14px;
 }
-footer .brand {
+.credit {
+  display: flex;
+  align-items: center;
   margin-right: auto;
+  gap: 18px;
+}
+.credit span {
+  color: var(--muted);
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+.credit span a {
+  font-weight: 550;
+  color: var(--ink);
+}
+footer .brand {
   font-size: 20px;
 }
 dialog {
@@ -692,6 +690,140 @@ body:has(dialog[open]) {
 }
 @media (max-width: 1090px) {
   .wrap,
+  #preview {
+    width: 90%;
+  }
+  h1 {
+    font-size: 6.1vw;
+  }
+  .intro p {
+    max-width: 21em;
+  }
+  .art {
+    left: 44%;
+  }
+  .types button {
+    padding-inline: 9px;
+  }
+  td i {
+    width: 40%;
+  }
+  .split {
+    grid-template-columns: 43% 51%;
+  }
+}
+@media (max-width: 880px) {
+  nav {
+    gap: 20px;
+    left: 46%;
+  }
+  .hero > .wrap {
+    min-height: 475px;
+  }
+  .art {
+    width: 64%;
+    left: 46%;
+  }
+  .intro {
+    padding-block: 60px;
+  }
+  .intro p {
+    font-size: 17px;
+    max-width: 20em;
+  }
+  .actions .btn {
+    height: 48px;
+    padding: 0 14px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  td i {
+    display: none;
+  }
+  .pad {
+    padding-inline: 20px;
+  }
+  .types {
+    font-size: 13px;
+  }
+  .types small {
+    font-size: 12px;
+  }
+  .drive {
+    gap: 12px;
+  }
+  .drive h2 {
+    font-size: 24px;
+  }
+  .split {
+    padding-block: 68px;
+  }
+}
+@media (max-width: 740px) {
+  .nav {
+    height: 68px;
+  }
+  nav {
+    display: none;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .brand img {
+    width: 35px;
+    height: 35px;
+  }
+  .navRight {
+    gap: 16px;
+  }
+  .btn.tiny {
+    font-size: 13px;
+    height: 36px;
+    padding: 0 12px;
+  }
+  .hero > .wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .intro {
+    text-align: center;
+    padding: 52px 0 0;
+    width: 100%;
+  }
+  h1 {
+    font-size: clamp(39px, 11vw, 64px);
+    letter-spacing: -0.054em;
+  }
+  .intro p {
+    font-size: 17px;
+    max-width: 23em;
+    margin: 18px auto 24px;
+  }
+  .actions,
+  .spec {
+    justify-content: center;
+  }
+  .spec {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .art {
+    position: relative;
+    left: auto;
+    order: 2;
+    width: 128%;
+    height: clamp(286px, 75vw, 400px);
+    margin: 6px 0 14px;
+    mask-image: none;
+  }
+  #folder {
+    height: 114%;
+  }
   #preview {
     width: 90%;
   }
@@ -938,7 +1070,7 @@ body:has(dialog[open]) {
     flex-wrap: wrap;
     font-size: 13px;
   }
-  footer .brand {
+  .credit {
     width: 100%;
   }
 }
@@ -968,12 +1100,8 @@ body:has(dialog[open]) {
     animation: none !important;
     scroll-behavior: auto !important;
   }
-  .signal {
-    display: none;
-  }
-  .art:hover .lid,
-  .art:hover .die {
-    transform: none;
+  #folder .scan {
+    transform: translateX(98px);
   }
 }
 .more {
@@ -987,14 +1115,6 @@ body:has(dialog[open]) {
   background: var(--hover);
 }
 
-.art.paused .signal {
-  animation-play-state: paused;
-}
-@media (min-width: 741px) {
-  .art {
-    mask-image: linear-gradient(to right, transparent 6%, #000 29%, #000 86%, transparent);
-  }
-}
 @media (max-width: 365px) {
   .drive {
     gap: 7px;
