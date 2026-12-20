@@ -7,7 +7,7 @@
 <p align="center">Find the files taking up space on your Mac. See where they live before you move them.</p>
 
 <p align="center">
-  <strong><a href="https://github.com/x6x3/Wipey/releases/download/v1.0.0/Wipey-1.0.0-macOS-arm64.zip">Download Wipey 1.0.0 ↓</a></strong>
+  <a href="https://x6x3.github.io/Wipey/">Website</a> &nbsp; · &nbsp; <strong><a href="https://github.com/x6x3/Wipey/releases/download/v1.0.0/Wipey-1.0.0-macOS-arm64.zip">Download Wipey 1.0.0 ↓</a></strong>
   &nbsp; · &nbsp; <a href="https://github.com/x6x3/Wipey/releases/tag/v1.0.0">Release notes</a>
   &nbsp; · &nbsp; <a href="https://github.com/x6x3/Wipey/raw/main/docs/Motion.mp4">Watch the 8-second demo</a>
 </p>
