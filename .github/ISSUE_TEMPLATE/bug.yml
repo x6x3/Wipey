@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a problem with scanning, search, permissions or file actions.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Remove usernames, personal file paths and device identifiers from any examples or screenshots.
+  - type: input
+    id: versions
+    attributes:
+      label: Wipey and macOS versions
+      placeholder: Wipey 1.0.0 on macOS 15.5
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Which scan were you using?
+      options:
+        - Choose folder or drag and drop
+        - Deep scan
+        - Scan as Administrator
+        - No scan or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include what you expected and the exact error message, if you saw one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Describe the steps using sample filenames. Use disposable files for Trash tests.
