@@ -1,0 +1,13 @@
+/build/
+/target/
+/Wipey.app/
+/Wipey-*.zip
+/Wipey-*.zip.sha256
+/GitHub/
+/Release-*/
+.DS_Store
+*.dSYM/
+*.xcuserstate
+__pycache__/
+.env
+.env.*

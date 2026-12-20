@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.wipey.app</string>
+<key>CFBundleExecutable</key><string>Wipey</string>
+<key>CFBundleName</key><string>Wipey</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>Wipey</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSDocumentsFolderUsageDescription</key><string>Include file sizes from Documents in your scan.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Include file sizes from Downloads in your scan.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Include file sizes from your Desktop in this scan.</string>
+<key>NSRemovableVolumesUsageDescription</key><string>Inspect file sizes on a drive you choose.</string>
+<key>NSNetworkVolumesUsageDescription</key><string>Inspect file sizes on a network volume you choose.</string>
+</dict></plist>
