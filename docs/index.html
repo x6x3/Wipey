@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wipey — Disk scanner for Mac</title>
+    <title>Wipey for Mac</title>
     <meta
       name="description"
-      content="Find the largest files on your Mac, filter them by type and size, and review them in Finder. Free for Apple silicon Macs running macOS 14 or later."
+      content="Find the files taking up space on your Mac. Free, for macOS 14 or later on Apple silicon."
     />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="canonical" href="https://x6x3.github.io/Wipey/" />
-    <meta property="og:title" content="Wipey — Disk scanner for Mac" />
+    <meta property="og:title" content="Wipey for Mac" />
     <meta
       property="og:description"
-      content="Find what’s filling your Mac. Scan a folder or your startup disk and see the largest files first."
+      content="Find the files taking up space on your Mac."
     />
     <meta property="og:image" content="https://x6x3.github.io/Wipey/Scan.png" />
     <link rel="icon" href="Icon.png" />
@@ -71,7 +71,7 @@
           <div class="intro">
             <h1>Find what’s<br />filling your Mac.</h1>
             <p>
-              Scan your disk, see your largest files first, and move what you don’t need to the Trash.
+              See your biggest files first. Trash the ones you don’t need.
             </p>
             <div class="actions">
               <a
@@ -132,33 +132,30 @@
             <tbody></tbody>
           </table>
           <div class="foot">
-            <span>Interactive preview · Sample files</span><button id="reset">Reset preview</button>
+            <span>Sample files</span><button id="reset">Reset</button>
           </div>
         </div>
       </section>
       <section id="features" class="wrap split">
         <div>
-          <h2>From disk to file.</h2>
+          <h2>How it works</h2>
           <div class="steps">
             <button aria-pressed="true" data-src="Launch.png">
-              <strong>Choose where to look</strong
+              <strong>Pick a folder</strong
               ><span
-                >Drop a folder onto Wipey, scan a connected drive, or use Deep scan to check your startup
-                disk.</span
+                >Drop one in, or scan the whole startup disk.</span
               >
             </button>
             <button aria-pressed="false" data-src="Scan.png">
-              <strong>Watch the scan</strong
+              <strong>Watch it scan</strong
               ><span
-                >Six banks show how much space each file type takes up. Stop early and browse the files
-                already found.</span
+                >See how much space each type takes. You can stop early.</span
               >
             </button>
             <button aria-pressed="false" data-src="Files.png">
-              <strong>Review before you remove</strong
+              <strong>Clean up</strong
               ><span
-                >Double-click a file to reveal it in Finder. Confirm a move to Trash, or undo the last
-                move with <kbd>⌘ Z</kbd> during the scan session.</span
+                >Double-click a file to see it in Finder. Undo a move to the Trash with <kbd>⌘ Z</kbd>.</span
               >
             </button>
           </div>
@@ -169,49 +166,41 @@
         <h2>Questions</h2>
         <div>
           <details>
-            <summary>Which Macs can run Wipey?</summary>
+            <summary>Will it run on my Mac?</summary>
             <p>
-              Version 1.0.0 runs on Apple silicon Macs with macOS 14 Sonoma or later. There’s no Intel
-              build in this release.
+              You need macOS 14 or later on Apple silicon. There’s no Intel version.
             </p>
           </details>
           <details>
             <summary>How do I install it?</summary>
             <p>
-              Unzip the download and move Wipey.app to Applications. This build is ad-hoc signed and
-              hasn’t been notarized by Apple. macOS may block it from opening. You can
-              <a href="https://github.com/x6x3/Wipey#build-from-source">build from source</a> or check
-              the
+              Unzip it and move Wipey.app to Applications. Apple hasn’t notarized it, so macOS may block it. You can also
+              <a href="https://github.com/x6x3/Wipey#build-from-source">build it yourself</a> or see the
               <a href="https://github.com/x6x3/Wipey/releases/tag/v1.0.0">release notes and checksum</a>.
             </p>
           </details>
           <details>
             <summary>Does Wipey need Full Disk Access?</summary>
             <p>
-              You can scan folders using your existing permissions. To include protected folders, open
-              Disk access in Wipey, enable Full Disk Access in System Settings, then reopen the app. Open
-              Scan details to review skipped entries. Administrator scans are optional and read-only.
+              Only for protected folders. Open Disk access in Wipey, turn it on, then reopen the app.
             </p>
           </details>
           <details>
             <summary>Do my files stay on my Mac?</summary>
             <p>
-              Yes. Wipey reads file metadata locally and keeps its index in memory. Your file list stays
-              on your Mac. The preview above uses sample data.
+              Yes. Nothing is uploaded.
             </p>
           </details>
           <details>
-            <summary>Can I recover a file?</summary>
+            <summary>Can I get a file back?</summary>
             <p>
-              Wipey asks before moving files and never empties the Trash. Press <kbd>⌘ Z</kbd> to undo
-              the last move during the current scan. After a rescan, use Put Back in Finder’s Trash while
-              the file is still there.
+              Yes. Press <kbd>⌘ Z</kbd>, or use Put Back in the Trash. Wipey never empties it.
             </p>
           </details>
           <details>
             <summary>Is Wipey free?</summary>
             <p>
-              Yes. Download the Mac app for free or
+              Yes, and you can
               <a href="https://github.com/x6x3/Wipey">read the source on GitHub</a>.
             </p>
           </details>
