@@ -18,9 +18,8 @@
     <meta property="og:image" content="https://x6x3.github.io/Wipey/Scan.png" />
     <link rel="icon" href="Icon.png" />
     <link rel="preload" href="web/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="web/style.css?v=2" />
-    <script defer src="web/folder.js"></script>
-    <script defer src="web/main.js"></script>
+    <link rel="stylesheet" href="web/style.css?v=3" />
+    <script defer src="web/main.js?v=3"></script>
   </head>
   <body>
     <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -42,10 +41,11 @@
         <circle cx="10" cy="10" r="7" />
         <path d="m15 15 6 6" />
       </symbol>
-      <symbol id="play" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9.5" />
-        <path d="m10 8 6 4-6 4z" fill="currentColor" stroke-width="1.2" />
-      </symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></symbol>
+      <symbol id="i-again" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5" /></symbol>
+      <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6" /></symbol>
+      <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h8m4 0h6M3 12h3m4 0h11M3 18h10m4 0h4" /><circle cx="13" cy="6" r="2" /><circle cx="8" cy="12" r="2" /><circle cx="15" cy="18" r="2" /></symbol>
+      <symbol id="w" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M0 46H54L81 147L108 46H160L112 210H48ZM134 169L161 78L180 148L207 46H256L208 210H146Z" /></symbol>
     </svg>
     <header id="top">
       <div class="wrap nav">
@@ -67,9 +67,8 @@
     <main>
       <section class="hero">
         <div class="wrap">
-          <div class="art" aria-hidden="true"><svg id="folder" viewBox="-380 -310 760 620"></svg></div>
           <div class="intro">
-            <h1>Find what’s<br />filling your Mac.</h1>
+            <h1>Find what’s filling your Mac.</h1>
             <p>
               See your biggest files first. Trash the ones you don’t need.
             </p>
@@ -78,8 +77,6 @@
                 class="btn"
                 href="https://github.com/x6x3/Wipey/releases/download/v1.0.0/Wipey-1.0.0-macOS-arm64.zip"
                 ><svg><use href="#apple" /></svg>Download for Mac</a
-              ><a class="btn film" href="Motion.mp4"
-                ><svg><use href="#play" /></svg>Watch demo</a
               >
             </div>
             <div class="spec">
@@ -89,70 +86,74 @@
           </div>
         </div>
       </section>
-      <section id="preview" class="wrap" aria-label="Interactive preview of Wipey with sample files">
+      <section id="preview" class="wrap" aria-label="Wipey with sample files">
         <div class="window">
           <div class="bar">
-            <span class="lights" aria-hidden="true"><b></b><b></b><b></b></span
-            ><span class="caption">Wipey preview</span
-            ><button
-              class="mode"
-              aria-label="Switch preview to dark mode"
-              title="Switch preview appearance"
+            <span class="lights" aria-hidden="true"><b></b><b></b><b></b></span>
+            <span class="lock" aria-hidden="true"><svg><use href="#lock" /></svg>Disk access</span>
+            <button class="mode" aria-label="Dark mode" aria-pressed="false"><svg><use href="#moon" /></svg></button>
+          </div>
+          <div class="tools">
+            <svg class="w" aria-hidden="true"><use href="#w" /></svg>
+            <button id="again"><svg><use href="#i-again" /></svg>Rescan</button>
+            <label class="search"
+              ><svg><use href="#search" /></svg
+              ><input type="search" aria-label="Search files and folders" placeholder="Search files and folders" autocomplete="off"
+            /></label>
+            <button id="bin" aria-label="Move to Trash" disabled><svg><use href="#i-bin" /></svg></button>
+          </div>
+          <div class="head">
+            <h2>Home</h2>
+            <p aria-live="polite"><span id="many"></span><strong id="total"></strong></p>
+          </div>
+          <div class="strip" aria-hidden="true"></div>
+          <div class="rail">
+            <div class="types" role="group" aria-label="File type"></div>
+            <label class="least"
+              ><svg><use href="#tune" /></svg
+              ><select aria-label="Smallest size">
+                <option value="0">Any size</option>
+                <option value="1e7">10 MB or larger</option>
+                <option value="1e8">100 MB or larger</option>
+                <option value="1e9">1 GB or larger</option>
+                <option value="1e10">10 GB or larger</option>
+              </select></label
             >
-              <svg><use href="#moon" /></svg>
-            </button>
           </div>
-          <div class="pad">
-            <div class="drive">
-              <h2>Macintosh HD</h2>
-              <span id="total" aria-live="polite"></span>
-              <label class="search"
-                ><svg><use href="#search" /></svg
-                ><input
-                  type="search"
-                  aria-label="Search sample files and folders"
-                  placeholder="Search files and folders"
-                  autocomplete="off"
-              /></label>
-            </div>
-            <div class="strip" aria-hidden="true"></div>
-            <div class="types" role="group" aria-label="Filter sample files by type"></div>
+          <div class="list" tabindex="0" role="region" aria-label="Files">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Folder</th>
+                  <th>Modified</th>
+                  <th aria-sort="descending"><button id="sort">Size <span>↓</span></button></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Folder</th>
-                <th>Modified</th>
-                <th aria-sort="descending">
-                  <button id="sort">Size <span>↓</span></button>
-                </th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-          <div class="foot">
-            <span>Sample files</span><button id="reset">Reset</button>
-          </div>
+          <div class="foot"><span id="path"></span><span id="bytes"></span></div>
         </div>
+        <p class="note">These are sample files. Nothing on your Mac is read here.</p>
       </section>
       <section id="features" class="wrap split">
         <div>
           <h2>How it works</h2>
           <div class="steps">
-            <button aria-pressed="true" data-src="Launch.png">
+            <button aria-pressed="true" data-src="web/launch.webp">
               <strong>Pick a folder</strong
               ><span
                 >Drop one in, or scan the whole startup disk.</span
               >
             </button>
-            <button aria-pressed="false" data-src="Scan.png">
+            <button aria-pressed="false" data-src="web/scan.webp">
               <strong>Watch it scan</strong
               ><span
                 >See how much space each type takes. You can stop early.</span
               >
             </button>
-            <button aria-pressed="false" data-src="Files.png">
+            <button aria-pressed="false" data-src="web/files.webp">
               <strong>Clean up</strong
               ><span
                 >Double-click a file to see it in Finder. Undo a move to the Trash with <kbd>⌘ Z</kbd>.</span
@@ -160,7 +161,7 @@
             </button>
           </div>
         </div>
-        <div class="shot"><img src="Launch.png" alt="Wipey’s startup disk screen" loading="lazy" /></div>
+        <div class="shot"><img src="web/launch.webp" width="1896" height="1200" alt="Pick a folder in Wipey" loading="lazy" /></div>
       </section>
       <section id="faq" class="wrap split">
         <h2>Questions</h2>
@@ -227,17 +228,5 @@
       ><a href="https://github.com/x6x3/Wipey/releases">Releases</a
       ><a href="https://github.com/x6x3/Wipey/issues/new?template=bug.yml">Report a bug</a>
     </footer>
-    <dialog aria-label="Wipey demo">
-      <button aria-label="Close video">×</button
-      ><video
-        playsinline
-        controls
-        preload="none"
-        aria-label="Wipey scanning a sample folder and showing the results sorted by size"
-        src="Motion.mp4"
-      >
-        <track kind="captions" srclang="en" label="English" src="web/demo.vtt" />
-      </video>
-    </dialog>
   </body>
 </html>

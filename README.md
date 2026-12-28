@@ -7,11 +7,11 @@
 <p align="center">Find the files taking up space on your Mac.</p>
 
 <p align="center">
-  <a href="https://github.com/x6x3/Wipey/releases/download/v1.0.0/Wipey-1.0.0-macOS-arm64.zip"><strong>Download</strong></a> · <a href="https://x6x3.github.io/Wipey/">Website</a> · <a href="docs/Motion.mp4">Demo</a>
+  <a href="https://github.com/x6x3/Wipey/releases/download/v1.0.0/Wipey-1.0.0-macOS-arm64.zip"><strong>Download</strong></a> · <a href="https://x6x3.github.io/Wipey/">Website</a>
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/Filtered.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/Dark.png">
   <img src="docs/Files.png" width="100%" alt="Wipey's file list, biggest first">
 </picture>
 
